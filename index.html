@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Johan C. - Software Engineer</title>
+<link rel="icon" type="image/png" href="./imagenes/mio.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="text/javascript">
+    (function(){
+        emailjs.init("vDzWDMaio7cDnj3Hw");
+    })();
+</script>
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --secondary: #8b5cf6;
+    --accent: #ec4899;
+    --dark: #0f172a;
+    --dark-lighter: #1e293b;
+    --gray: #64748b;
+    --light: #f1f5f9;
+    --white: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+/* ===================== HEADER ===================== */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(20px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+header.scrolled {
+    background: rgba(15, 23, 42, 0.95);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* ===================== HERO ===================== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 40px 60px;
+}
+
+.hero-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+.gradient-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    animation: float 20s ease-in-out infinite;
+}
+
+.blob-1 {
+    width: 500px;
+    height: 500px;
+    background: var(--primary);
+    top: -100px;
+    right: -100px;
+    animation-delay: 0s;
+}
+
+.blob-2 {
+    width: 400px;
+    height: 400px;
+    background: var(--secondary);
+    bottom: -100px;
+    left: -100px;
+    animation-delay: 5s;
+}
+
+.blob-3 {
+    width: 300px;
+    height: 300px;
+    background: var(--accent);
+    top: 50%;
+    left: 50%;
+    animation-delay: 10s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(30px, -50px) rotate(120deg); }
+    66% { transform: translate(-20px, 20px) rotate(240deg); }
+}
+
+.hero-content {
+    max-width: 1200px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-tag {
+    display: inline-block;
+    padding: 8px 20px;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 50px;
+    color: var(--primary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 30px;
+    animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 25px;
+    animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero p {
+    font-size: 1.25rem;
+    color: var(--gray);
+    max-width: 700px;
+    margin: 0 auto 40px;
+    line-height: 1.8;
+    animation: fadeInUp 0.8s ease 0.6s both;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.8s ease 0.8s both;
+}
+
+.btn {
+    padding: 15px 35px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--white);
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===================== SECTIONS ===================== */
+section {
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-tag {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: 50px;
+    color: var(--secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.section-header h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.section-header p {
+    color: var(--gray);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ===================== ABOUT ===================== */
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-image {
+    position: relative;
+}
+
+.about-image img {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    position: relative;
+    z-index: 1;
+}
+
+.about-image::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    max-width: 350px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 20px;
+    top: 20px;
+    left: 20px;
+    z-index: 0;
+}
+
+.about-text h3 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: var(--white);
+}
+
+.about-text p {
+    color: var(--gray);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.skill-tag {
+    padding: 10px 20px;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 8px;
+    color: var(--primary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.skill-tag:hover {
+    background: rgba(99, 102, 241, 0.2);
+    transform: translateY(-2px);
+}
+
+/* ===================== SERVICES ===================== */
+#portfolio {
+    background: linear-gradient(180deg, var(--dark) 0%, var(--dark-lighter) 100%);
+}
+
+#services {
+    background: linear-gradient(180deg, var(--dark-lighter) 0%, var(--dark) 100%);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.service-card {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 35px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(99, 102, 241, 0.3);
+    box-shadow: 0 20px 60px rgba(99, 102, 241, 0.2);
+}
+
+.service-card.featured {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.15));
+    border: 2px solid rgba(99, 102, 241, 0.4);
+}
+
+.featured-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.service-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    display: inline-block;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.service-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: var(--white);
+}
+
+.service-card > p {
+    color: var(--gray);
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.service-features {
+    list-style: none;
+    margin-bottom: 25px;
+}
+
+.service-features li {
+    color: var(--gray);
+    padding: 10px 0;
+    padding-left: 30px;
+    position: relative;
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.service-features li:last-child {
+    border-bottom: none;
+}
+
+.service-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.service-price {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-align: center;
+    padding: 20px;
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.service-price.special {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+    border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.price-note {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--secondary);
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+.cta-section {
+    text-align: center;
+    padding: 60px 40px;
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    margin-top: 40px;
+}
+
+.cta-section h3 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: var(--white);
+}
+
+.cta-section p {
+    color: var(--gray);
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+/* ===================== EXPERIENCE TIMELINE ===================== */
+.timeline {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    padding-left: 50px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--primary), var(--secondary));
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 50px;
+    animation: fadeInRight 0.6s ease forwards;
+    opacity: 0;
+}
+
+.timeline-item:nth-child(1) { animation-delay: 0.1s; }
+.timeline-item:nth-child(2) { animation-delay: 0.3s; }
+.timeline-item:nth-child(3) { animation-delay: 0.5s; }
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -30px;
+    top: 0;
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 50%;
+    border: 4px solid var(--dark);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+    z-index: 1;
+}
+
+.timeline-content {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 30px;
+    transition: all 0.3s ease;
+}
+
+.timeline-content:hover {
+    border-color: rgba(99, 102, 241, 0.3);
+    transform: translateX(10px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.timeline-date {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 20px;
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.timeline-content h3 {
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 8px;
+}
+
+.timeline-content h4 {
+    font-size: 1.1rem;
+    color: var(--secondary);
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.timeline-content ul {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.timeline-content ul li {
+    color: var(--gray);
+    line-height: 1.8;
+    padding-left: 25px;
+    position: relative;
+    margin-bottom: 12px;
+}
+
+.timeline-content ul li::before {
+    content: '▹';
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-size: 1.2rem;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tech-tags span {
+    padding: 6px 14px;
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: 6px;
+    color: var(--secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* ===================== PORTFOLIO SLIDER ===================== */
+#portfolio {
+    background: linear-gradient(180deg, var(--dark) 0%, var(--dark-lighter) 100%);
+}
+
+.slider-container {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.slider-track {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide {
+    min-width: 100%;
+    position: relative;
+}
+
+.slide img,
+.slide video {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+.slider-controls {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    padding: 0 20px;
+    pointer-events: none;
+}
+
+.slider-btn {
+    width: 50px;
+    height: 50px;
+    background: rgba(99, 102, 241, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    pointer-events: all;
+}
+
+.slider-btn:hover {
+    background: var(--primary);
+    transform: scale(1.1);
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+}
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    background: var(--primary);
+    width: 30px;
+    border-radius: 6px;
+}
+
+/* ===================== BLOG ===================== */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.blog-card {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+.blog-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.blog-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.blog-card:hover .blog-image img {
+    transform: scale(1.05);
+}
+
+.blog-content {
+    padding: 25px;
+}
+
+.blog-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+.blog-content p {
+    color: var(--gray);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Game Card */
+.game-card {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+    border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.game-input {
+    width: 100%;
+    padding: 12px;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: var(--white);
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+
+.game-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.game-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+}
+
+.game-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.game-result {
+    margin-top: 15px;
+    padding: 12px;
+    background: rgba(15, 23, 42, 0.5);
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===================== CONTACT ===================== */
+#contact {
+    background: linear-gradient(180deg, var(--dark) 0%, var(--dark-lighter) 100%);
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 15px 20px;
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: var(--white);
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 15px 20px;
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: var(--white);
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.form-group select option {
+    background: var(--dark-lighter);
+    color: var(--white);
+    padding: 10px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: rgba(30, 41, 59, 0.7);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+}
+
+/* ===================== FOOTER ===================== */
+footer {
+    text-align: center;
+    padding: 50px 40px;
+    background: var(--dark-lighter);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-content p:first-child {
+    color: var(--gray);
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.social-links a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    padding: 10px 20px;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 8px;
+}
+
+.social-links a:hover {
+    background: var(--primary);
+    color: var(--white);
+    transform: translateY(-3px);
+}
+
+footer p:last-child {
+    color: var(--gray);
+    font-size: 0.95rem;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) {
+    .nav-links {
+        gap: 20px;
+    }
+    
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+    
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+    }
+    
+    .about-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .timeline {
+        padding-left: 30px;
+    }
+    
+    .timeline::before {
+        left: 10px;
+    }
+    
+    .timeline-dot {
+        left: -20px;
+        width: 16px;
+        height: 16px;
+    }
+    
+    .timeline-content:hover {
+        transform: translateX(5px);
+    }
+    
+    .about-image::before {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .about-image img {
+        margin: 0 auto;
+    }
+    
+    section {
+        padding: 60px 20px;
+    }
+    
+    .slider-container {
+        max-width: 100%;
+    }
+    
+    .slide img,
+    .slide video {
+        height: 300px;
+    }
+    
+    .social-links {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.2rem;
+    }
+    
+    .nav-links {
+        display: none;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .section-header h2 {
+        font-size: 2rem;
+    }
+    
+    .slider-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+}
+
+/* ===================== SCROLL ANIMATIONS ===================== */
+.fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+    
+<!-- Header -->
+<header id="header">
+    <nav>
+        <div class="logo">Johan.dev</div>
+        <ul class="nav-links">
+            <li><a href="#home">Inicio</a></li>
+            <li><a href="#about">Sobre mí</a></li>
+            <li><a href="#services">Servicios</a></li>
+            <li><a href="#experience">Experiencia</a></li>
+            <li><a href="#portfolio">Portafolio</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <div class="hero-bg">
+        <div class="gradient-blob blob-1"></div>
+        <div class="gradient-blob blob-2"></div>
+        <div class="gradient-blob blob-3"></div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-tag">👋 Bienvenido a mi portafolio</div>
+        <h1>Hola, soy <span class="gradient-text">Johan C.</span></h1>
+        <p>Soy Ingeniero de Software Junior con experiencia en desarrollo web y móvil. Me especializo en crear sitios elegantes y funcionales, siempre buscando mejorar la experiencia del usuario.</p>
+        <div class="cta-buttons">
+            <a href="#portfolio" class="btn btn-primary">Ver Proyectos</a>
+            <a href="#contact" class="btn btn-outline">Contáctame</a>
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about" class="fade-in">
+    <div class="section-header">
+        <div class="section-tag">Sobre mí</div>
+        <h2>Conoce más de mí</h2>
+    </div>
+    <div class="about-content">
+        <div class="about-image">
+            <img src="./imagenes/mio.png" alt="Johan C.">
+        </div>
+        <div class="about-text">
+            <h3>Desarrollador apasionado por la tecnología</h3>
+            <p>Me apasiona la programación y el desarrollo de interfaces interactivas usando HTML, CSS, JavaScript, y frameworks modernos como React y Node.js. Este portafolio muestra mis proyectos y aprendizajes.</p>
+            <p><strong>Habilidades:</strong> Frontend, Backend, Diseño Responsivo, UI/UX, Automatización de procesos.</p>
+            <div class="skills">
+                <span class="skill-tag">HTML & CSS</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">React</span>
+                <span class="skill-tag">Node.js</span>
+                <span class="skill-tag">UI/UX Design</span>
+                <span class="skill-tag">Responsive Design</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="fade-in">
+    <div class="section-header">
+        <div class="section-tag">Servicios</div>
+        <h2>¿Qué puedo hacer por ti?</h2>
+        <p>Soluciones digitales completas para impulsar tu negocio</p>
+    </div>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon">🌐</div>
+            <h3>Páginas Web Profesionales</h3>
+            <p>¿Necesitas una presencia digital impactante? Creo sitios web modernos, responsivos y optimizados para tu negocio. Incluye diseño personalizado, hosting y dominio propio.</p>
+            <ul class="service-features">
+                <li>Diseño moderno y atractivo</li>
+                <li>100% Responsive (móvil, tablet, PC)</li>
+                <li>Optimización SEO incluida</li>
+                <li>Dominio personalizado (.com, .co)</li>
+            </ul>
+            <div class="service-price">Desde $500.000 COP</div>
+        </div>
+
+        <div class="service-card featured">
+            <div class="featured-badge">⭐ Más Popular</div>
+            <div class="service-icon">💼</div>
+            <h3>Sistemas de Gestión Empresarial</h3>
+            <p>¿Tu emprendimiento necesita orden? Desarrollo sistemas completos para contabilidad, inventarios, ventas y más. Todo en una plataforma integrada con base de datos segura.</p>
+            <ul class="service-features">
+                <li>Sistema de facturación electrónica</li>
+                <li>Control de inventario en tiempo real</li>
+                <li>Reportes y estadísticas avanzadas</li>
+                <li>Base de datos segura en la nube</li>
+                <li>Panel de administración intuitivo</li>
+            </ul>
+            <div class="service-price">Desde $1.200.000 COP</div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📱</div>
+            <h3>Aplicaciones Web & Móviles</h3>
+            <p>Lleva tu negocio al siguiente nivel con aplicaciones personalizadas. Desarrollo apps funcionales y escalables adaptadas a las necesidades específicas de tu empresa.</p>
+            <ul class="service-features">
+                <li>Apps multiplataforma (Web, Android, iOS)</li>
+                <li>Integración con APIs externas</li>
+                <li>Sistema de usuarios y autenticación</li>
+                <li>Notificaciones en tiempo real</li>
+            </ul>
+            <div class="service-price">Desde $800.000 COP</div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📊</div>
+            <h3>Marketing Digital & Publicidad</h3>
+            <p>¿Quieres más clientes? Creo estrategias digitales completas: landing pages optimizadas, campañas publicitarias, y análisis de datos para maximizar tus ventas.</p>
+            <ul class="service-features">
+                <li>Landing pages de alta conversión</li>
+                <li>Estrategias de publicidad online</li>
+                <li>Análisis y métricas de rendimiento</li>
+                <li>Optimización de conversiones</li>
+            </ul>
+            <div class="service-price">Desde $400.000 COP</div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🗄️</div>
+            <h3>Bases de Datos & Backend</h3>
+            <p>Necesitas almacenar y gestionar información de forma segura? Diseño e implemento bases de datos robustas con sistemas de respaldo y seguridad empresarial.</p>
+            <ul class="service-features">
+                <li>Diseño de bases de datos optimizadas</li>
+                <li>APIs REST personalizadas</li>
+                <li>Migración de datos seguros</li>
+                <li>Respaldos automáticos</li>
+            </ul>
+            <div class="service-price">Desde $600.000 COP</div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🎨</div>
+            <h3>Paquete Completo Todo-en-Uno</h3>
+            <p>La solución definitiva: página web profesional + sistema de gestión + publicidad + dominio + hosting + soporte técnico. Todo lo que necesitas en un solo paquete.</p>
+            <ul class="service-features">
+                <li>Todo lo mencionado anteriormente</li>
+                <li>Soporte técnico 24/7 por 3 meses</li>
+                <li>Capacitación personalizada</li>
+                <li>Mantenimiento incluido</li>
+                <li>Actualizaciones gratuitas por 6 meses</li>
+            </ul>
+            <div class="service-price special">$2.500.000 COP <span class="price-note">Ahorra 40%</span></div>
+        </div>
+    </div>
+    
+    <div class="cta-section">
+        <h3>¿Listo para llevar tu negocio al siguiente nivel?</h3>
+        <p>Agenda una consulta gratuita y discutamos cómo puedo ayudarte</p>
+        <a href="#contact" class="btn btn-primary">Contactar Ahora</a>
+    </div>
+</section>
+
+<!-- Experience -->
+<section id="experience" class="fade-in">
+    <div class="section-header">
+        <div class="section-tag">Trayectoria</div>
+        <h2>Experiencia Profesional</h2>
+        <p>Mi recorrido en el mundo del desarrollo</p>
+    </div>
+    <div class="timeline">
+                <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-date">2022 - 2025</div>
+                <h3>Desarrollador de Software Junior</h3>
+                <h4>SENA</h4>
+                <ul>
+                    <li>Desarrollo y mantenimiento de aplicaciones web utilizando React, Node.js y MySQL.</li>
+                    <li>Optimización de consultas de base de datos, mejorando el rendimiento de la web en un 40%.</li>
+                    <li>Colaboración con diseñadores de Front-end para implementar interfaces de usuario responsivas y accesibles.</li>
+                </ul>
+                <div class="tech-tags">
+                    <span>React</span>
+                    <span>Node.js</span>
+                    <span>MySQL</span>
+                    <span>UI/UX</span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-date">2023 - 2025</div>
+                <h3>Analista de Datos</h3>
+                <h4>ETB S.A.S</h4>
+                <ul>
+                    <li>Manejo de la herramienta PL/SQL para visualización de datos y manipulación de los mismos, realizando procesos escalados de otras áreas.</li>
+                    <li>Colaboración con equipos multifuncionales para identificar procesos faltantes y realizar el proceso correspondiente, dando la solución final del trabajo.</li>
+                </ul>
+                <div class="tech-tags">
+                    <span>PL/SQL</span>
+                    <span>Oracle</span>
+                    <span>Análisis de Datos</span>
+                </div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-date">2025</div>
+                <h3>Agente de Service Desk</h3>
+                <h4>Sonda S.A</h4>
+                <ul>
+                    <li>Soporte técnico y atención a usuarios finales.</li>
+                    <li>Resolución de incidencias y gestión de tickets.</li>
+                    <li>Documentación de procedimientos técnicos.</li>
+                </ul>
+                <div class="tech-tags">
+                    <span>Soporte IT</span>
+                    <span>Atención al Cliente</span>
+                    <span>Resolución de Problemas</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Portfolio Slider -->
+<section id="portfolio" class="fade-in">
+    <div class="section-header">
+        <div class="section-tag">Portafolio</div>
+        <h2>Mi Portafolio</h2>
+        <p>Algunos de mis proyectos recientes</p>
+    </div>
+    <div class="slider-container">
+        <div class="slider-track">
+            <div class="slide"><img src="./imagenes/HERBALIFE.png" alt="Proyecto 1"></div>
+            <div class="slide"><video controls><source src="./imagenes/facturas.mp4" type="video/mp4">Tu navegador no soporta video.</video></div>
+            <div class="slide"><img src="./imagenes/Logocreado.png" alt="Proyecto 3"></div>
+        </div>
+        <div class="slider-controls">
+            <button class="slider-btn prev">‹</button>
+            <button class="slider-btn next">›</button>
+        </div>
+    </div>
+    <div class="slider-dots">
+        <span class="dot active" data-index="0"></span>
+        <span class="dot" data-index="1"></span>
+        <span class="dot" data-index="2"></span>
+    </div>
+</section>
+
+<!-- Blog -->
+<section id="blog" class="fade-in">
+    <div class="section-header">
+        <div class="section-tag">Blog</div>
+        <h2>Mis últimos posts</h2>
+    </div>
+    <div class="blog-grid">
+        <div class="blog-card">
+            <div class="blog-image">
+                <img src="./imagenes/images.png" alt="JavaScript">
+            </div>
+            <div class="blog-content">
+                <h3>Aprendiendo JavaScript</h3>
+                <p>Consejos y trucos para mejorar tus habilidades en JavaScript de manera práctica y divertida.</p>
+            </div>
+        </div>
+        <div class="blog-card">
+            <div class="blog-image">
+                <img src="./imagenes/html.png" alt="CSS">
+            </div>
+            <div class="blog-content">
+                <h3>CSS Avanzado</h3>
+                <p>Explorando técnicas modernas de CSS para interfaces atractivas y responsivas.</p>
+            </div>
+        </div>
+        <div class="blog-card game-card">
+            <div class="blog-content">
+                <h3>Juego: Adivina el número</h3>
+                <p>Intenta adivinar el número secreto entre 1 y 20.</p>
+                <input type="number" id="guessInput" class="game-input" placeholder="Escribe un número" min="1" max="20">
+                <button id="guessBtn" class="game-btn">Adivinar</button>
+                <div id="resultMsg" class="game-result"></div>
+                <button id="resetGame" class="game-btn" style="margin-top:10px; display:none;">Reiniciar Juego</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="fade-in">
+    <div class="section-header">
+        <div class="section-tag">Contacto</div>
+        <h2>Hablemos de tu proyecto</h2>
+        <p>Cuéntame qué necesitas y te responderé lo antes posible</p>
+    </div>
+    <form class="contact-form" id="contactForm">
+        <div class="form-group">
+            <input type="text" id="userName" placeholder="Tu nombre *" required>
+        </div>
+        <div class="form-group">
+            <input type="email" id="userEmail" placeholder="Tu email *" required>
+        </div>
+        <div class="form-group">
+            <input type="tel" id="userPhone" placeholder="Tu teléfono (WhatsApp) ejemplo +57 3211234567 *" required>
+        </div>
+        <div class="form-group">
+            <select id="servicePackage" required>
+                <option value="">Selecciona un servicio *</option>
+                <option value="Página Web Profesional - $500.000 COP">🌐 Página Web Profesional - $500.000 COP</option>
+                <option value="Sistema de Gestión Empresarial - $1.200.000 COP">💼 Sistema de Gestión Empresarial - $1.200.000 COP</option>
+                <option value="Aplicaciones Web & Móviles - $800.000 COP">📱 Aplicaciones Web & Móviles - $800.000 COP</option>
+                <option value="Marketing Digital & Publicidad - $400.000 COP">📊 Marketing Digital & Publicidad - $400.000 COP</option>
+                <option value="Bases de Datos & Backend - $600.000 COP">🗄️ Bases de Datos & Backend - $600.000 COP</option>
+                <option value="Paquete Completo Todo-en-Uno - $2.500.000 COP">🎨 Paquete Completo Todo-en-Uno - $2.500.000 COP</option>
+                <option value="Consulta Personalizada">💡 Consulta Personalizada</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <textarea id="userMessage" placeholder="Cuéntame sobre tu proyecto... *" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">📧 Enviar Mensaje</button>
+    </form>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <p>Sígueme en:</p>
+        <div class="social-links">
+            <a href="https://github.com/johan0511">GitHub</a>
+            <a href="https://www.linkedin.com/in/johan-stiven-casilimas-huertas-70b86b1a4/">LinkedIn</a>
+            <a href="https://www.instagram.com/developer_johan/?igsh=dHVzemZocnNyd2d5#">Instagram</a>
+            <a href="https://x.com/comunitati8080?t=7n6z856T4XREum621aRohg&s=09">X</a>
+        </div>
+        <p>&copy; 2025 - 2026 - Hecho por JSCH.</p>
+    </div>
+</footer>
+
+<script>
+// Header scroll effect
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+    } else {
+        header.classList.remove('scrolled');
+    }
+});
+
+// Scroll animations
+const fadeElements = document.querySelectorAll('.fade-in');
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // observer.unobserve(entry.target); // opcional
+        }
+    });
+}, { threshold: 0.1 });
+
+fadeElements.forEach(el => observer.observe(el));
+
+// Contact form with EmailJS + SweetAlert2
+const form = document.getElementById('contactForm');
+const submitBtn = form.querySelector('.submit-btn');
+
+form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    // Obtener valores del formulario
+    const nombre   = document.getElementById('userName').value;
+    const email    = document.getElementById('userEmail').value;
+    const telefono = document.getElementById('userPhone').value;
+    const paquete  = document.getElementById('servicePackage').value;
+    const mensaje  = document.getElementById('userMessage').value;
+    
+    // Validar que se haya seleccionado un servicio
+    if (!paquete) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Servicio requerido',
+            text: 'Por favor selecciona un servicio de interés antes de enviar.',
+            confirmButtonColor: '#6366f1'
+        });
+        return;
+    }
+    
+    // Cambiar estado del botón
+    submitBtn.disabled = true;
+    submitBtn.textContent = '📤 Enviando...';
+    submitBtn.style.opacity = '0.7';
+    
+    // Preparar parámetros para EmailJS
+    const templateParams = {
+        user_name: nombre,
+        user_email: email,
+        user_phone: telefono,
+        service_package: paquete,
+        user_message: mensaje,
+        timestamp: new Date().toLocaleString('es-CO', {
+            dateStyle: 'full',
+            timeStyle: 'short'
+        })
+    };
+    
+    // Enviar email con EmailJS
+    emailjs.send('service_xuif62j', 'template_9g307sx', templateParams)
+        .then(function(response) {
+            console.log('✅ Email enviado exitosamente!', response.status);
+            
+            // Mensaje de éxito con SweetAlert2 + opción WhatsApp
+            Swal.fire({
+                icon: 'success',
+                title: `¡Gracias, ${nombre}!`,
+                html: `
+                    <p>Tu mensaje ha sido enviado exitosamente.</p>
+                    <p><strong>Servicio:</strong> ${paquete}</p>
+                    <p>¿Quieres escribirme también por WhatsApp para una respuesta más rápida?</p>
+                `,
+                showCancelButton: true,
+                confirmButtonText: 'Sí, abrir WhatsApp',
+                cancelButtonText: 'No, gracias',
+                confirmButtonColor: '#22c55e',
+                cancelButtonColor: '#64748b'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const whatsappNumber = '573212913624';
+                    const whatsappMsg = encodeURIComponent(
+                        `Hola Johan! 👋\n\n` +
+                        `Soy ${nombre} y acabo de enviar el formulario de contacto.\n\n` +
+                        `📦 Estoy interesado en: ${paquete}\n\n` +
+                        `${mensaje}\n\n` +
+                        `📧 Email: ${email}\n` +
+                        `📱 Teléfono: ${telefono}`
+                    );
+                    window.open(`https://wa.me/${whatsappNumber}?text=${whatsappMsg}`, '_blank');
+                }
+            });
+            
+            // Resetear formulario
+            form.reset();
+            
+        }, function(error) {
+            console.error('Error al enviar:', error);
+            
+            // Mensaje de error con SweetAlert2
+            Swal.fire({
+                icon: 'error',
+                title: 'Ups, algo salió mal',
+                html: `
+                    <p>Hubo un error al enviar el formulario.</p>
+                    <p>Puedes contactarme directamente:</p>
+                    <p><strong>WhatsApp:</strong> +57 321 291 3624<br>
+                       <strong>Email:</strong> tuemail@ejemplo.com</p>
+                    <p>¿Quieres abrir WhatsApp ahora?</p>
+                `,
+                showCancelButton: true,
+                confirmButtonText: 'Abrir WhatsApp',
+                cancelButtonText: 'Cerrar',
+                confirmButtonColor: '#22c55e',
+                cancelButtonColor: '#64748b'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const whatsappNumber = '573212913624';
+                    const whatsappMsg = encodeURIComponent(
+                        `Hola Johan! 👋\n\n` +
+                        `Soy ${nombre}.\n\n` +
+                        `📦 Estoy interesado en: ${paquete}\n\n` +
+                        `${mensaje}\n\n` +
+                        `📧 Email: ${email}\n` +
+                        `📱 Teléfono: ${telefono}`
+                    );
+                    window.open(`https://wa.me/${whatsappNumber}?text=${whatsappMsg}`, '_blank');
+                }
+            });
+        })
+        .finally(function() {
+            // Restaurar botón
+            submitBtn.disabled = false;
+            submitBtn.textContent = '📧 Enviar Mensaje';
+            submitBtn.style.opacity = '1';
+        });
+});
+
+// Guessing game
+let secretNumber = Math.floor(Math.random() * 20) + 1;
+const guessInput = document.getElementById('guessInput');
+const guessBtn = document.getElementById('guessBtn');
+const resultMsg = document.getElementById('resultMsg');
+const resetBtn = document.getElementById('resetGame');
+
+guessBtn.addEventListener('click', () => {
+    const guess = Number(guessInput.value);
+    if (!guess || guess < 1 || guess > 20) {
+        resultMsg.textContent = 'Por favor, ingresa un número entre 1 y 20.';
+        resultMsg.style.color = '#f59e0b';
+    } else if (guess === secretNumber) {
+        resultMsg.textContent = '🎉 ¡Correcto! Adivinaste el número.';
+        resultMsg.style.color = '#10b981';
+        guessBtn.disabled = true;
+        resetBtn.style.display = 'inline-block';
+    } else if (guess > secretNumber) {
+        resultMsg.textContent = '⬇️ Demasiado alto.';
+        resultMsg.style.color = '#ef4444';
+    } else {
+        resultMsg.textContent = '⬆️ Demasiado bajo.';
+        resultMsg.style.color = '#ef4444';
+    }
+});
+
+resetBtn.addEventListener('click', () => {
+    secretNumber = Math.floor(Math.random() * 20) + 1;
+    guessInput.value = '';
+    resultMsg.textContent = '';
+    guessBtn.disabled = false;
+    resetBtn.style.display = 'none';
+});
+
+// Slider functionality
+const sliderTrack = document.querySelector('.slider-track');
+const slides = document.querySelectorAll('.slide');
+const prevBtn = document.querySelector('.prev');
+const nextBtn = document.querySelector('.next');
+const dots = document.querySelectorAll('.dot');
+let currentIndex = 0;
+
+function showSlide(index) {
+    if (index < 0) {
+        currentIndex = slides.length - 1;
+    } else if (index >= slides.length) {
+        currentIndex = 0;
+    } else {
+        currentIndex = index;
+    }
+    
+    sliderTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+    
+    // Update dots
+    dots.forEach((dot, i) => {
+        if (i === currentIndex) {
+            dot.classList.add('active');
+        } else {
+            dot.classList.remove('active');
+        }
+    });
+}
+
+prevBtn.addEventListener('click', () => {
+    showSlide(currentIndex - 1);
+});
+
+nextBtn.addEventListener('click', () => {
+    showSlide(currentIndex + 1);
+});
+
+// Dots navigation
+dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
+        showSlide(index);
+    });
+});
+
+// Auto-slide every 5 seconds
+setInterval(() => {
+    showSlide(currentIndex + 1);
+}, 5000);
+
+// Smooth scroll for navigation links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+</script>
+
+</body>
+</html>
